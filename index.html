@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bài 13: Khái niệm, vai trò của CSS – Tin học 12</title>
+<meta name="claude:search" content="Bài giảng điện tử Tin học 12 Kết nối tri thức, Bài 13 Khái niệm và vai trò của CSS. 19 slide có nút chuyển trang, năm bộ câu hỏi trắc nghiệm tương tác, khu thực nghiệm CSS trực tiếp và sơ đồ tư duy tổng kết. Giống một bài giảng PowerPoint tương tác.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0b1030;overflow:hidden;font-family:'Be Vietnam Pro',system-ui,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;color:#1f2937}
+.s{display:none;position:absolute;inset:0;padding:44px 64px 84px;flex-direction:column;gap:18px;background:var(--bg);overflow:hidden;animation:f .4s}
+.s.on{display:flex}
+@keyframes f{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.s::before{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:var(--a);opacity:.16}
+.s::after{content:"";position:absolute;left:-80px;bottom:-140px;width:300px;height:300px;border-radius:50%;background:var(--a);opacity:.1}
+.s>*{position:relative;z-index:1}
+.A{--bg:#fff6e8;--a:#f59e0b;--d:#92400e}.B{--bg:#eaf2ff;--a:#3b82f6;--d:#1e3a8a}.C{--bg:#e8f8f0;--a:#10b981;--d:#065f46}
+.D{--bg:#f3edff;--a:#8b5cf6;--d:#4c1d95}.E{--bg:#ffeef1;--a:#f43f5e;--d:#881337}.F{--bg:#e6f7fa;--a:#06b6d4;--d:#155e75}.G{--bg:#fff9db;--a:#eab308;--d:#713f12}
+.qz,.dk{--bg:linear-gradient(135deg,#131745,#2b2f80);color:#fff}
+.dk{--a:#fbbf24}
+.chip{align-self:flex-start;background:var(--a);color:#fff;font-weight:800;font-size:15px;padding:6px 16px;border-radius:99px;letter-spacing:.5px}
+.qz .chip{color:#131745}
+h1{font-size:40px;color:var(--d);font-weight:800;line-height:1.2}
+.qz h1,.dk h1{color:#fff}
+h2{font-size:28px;font-weight:600;line-height:1.35}
+p,li{font-size:23px;line-height:1.5}
+.row{display:flex;gap:22px;flex:1;min-height:0}.col{flex-direction:column}
+.card{flex:1;background:#fff;border-radius:20px;padding:22px 26px;box-shadow:0 6px 18px #0002;border-top:8px solid var(--a)}
+.card h3{font-size:25px;color:var(--d);margin-bottom:8px}.card p{font-size:21px}
+.big{font-size:56px}
+code,pre{font-family:ui-monospace,Consolas,monospace}
+pre{background:#1e1b4b;color:#e0e7ff;border-radius:14px;padding:16px 20px;font-size:21px;line-height:1.55}
+.k{color:#fbbf24}.v{color:#86efac}.sel{color:#f9a8d4}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px #0002}
+th{background:var(--a);color:#fff;font-size:21px;padding:12px 16px;text-align:left}
+td{padding:11px 16px;font-size:20px;border-bottom:1px solid #0001;vertical-align:top}
+td code{background:#eef;padding:2px 7px;border-radius:6px;font-size:18px}
+.hl{background:var(--a);color:#fff;padding:2px 10px;border-radius:8px}
+.mock{flex:1;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px #0003;background:#fff;display:flex;flex-direction:column}
+.mock b{background:#ddd;font-size:15px;padding:6px 12px;font-weight:600}
+.mock div{padding:18px;flex:1}
+/* quiz */
+.qh{font-weight:800;color:var(--a);font-size:20px;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.opts button{font:600 21px 'Be Vietnam Pro',sans-serif;text-align:left;padding:16px 20px;border-radius:16px;border:2px solid #ffffff55;background:#ffffff14;color:#fff;cursor:pointer;transition:.15s}
+.opts button:hover:not(:disabled){background:#ffffff30;transform:translateY(-2px)}
+.opts button.ok{background:#16a34a;border-color:#86efac}.opts button.no{background:#dc2626;border-color:#fca5a5}
+.fb{margin-top:18px;font-size:21px;min-height:60px;color:#fde68a}
+.btn{font:800 20px 'Be Vietnam Pro',sans-serif;padding:12px 26px;border-radius:99px;border:0;background:var(--a);color:#131745;cursor:pointer}
+.score{font-size:72px;font-weight:800;color:var(--a)}
+.tf{background:#fff;border-radius:14px;padding:12px 18px;font-size:20px;cursor:pointer;border-left:8px solid var(--a);margin-bottom:10px}
+.tf i{display:block;font-style:normal;font-weight:600;color:var(--d);margin-top:4px}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:18px;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));z-index:9}
+.nav button{width:54px;height:54px;border-radius:50%;border:0;font-size:26px;font-weight:800;background:#fbbf24;color:#131745;cursor:pointer;box-shadow:0 4px 12px #0006}
+.nav button:disabled{opacity:.35;cursor:default}
+#cnt{color:#fff;font-weight:800;min-width:80px;text-align:center;background:#0008;padding:8px 14px;border-radius:99px}
+#bar{position:fixed;top:0;left:0;height:6px;background:#fbbf24;z-index:9;transition:width .3s;margin-top:env(safe-area-inset-top,0px)}
+select,input[type=range]{font:600 18px 'Be Vietnam Pro',sans-serif;padding:4px 8px;border-radius:8px;border:2px solid var(--a);max-width:170px}
+.ctl{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center;font-size:19px;font-weight:600}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage">
+
+<!-- 1 -->
+<section class="s dk">
+<div class="chip">TIN HỌC 12 · CHỦ ĐỀ: TẠO TRANG WEB</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px">
+<h1 style="font-size:30px;color:#fbbf24">BÀI 13</h1>
+<h1 style="font-size:68px">KHÁI NIỆM, VAI TRÒ<br>CỦA CSS</h1>
+<p style="color:#c7d2fe">Cascading Style Sheets – “quần áo” cho trang web của em</p>
+<pre style="align-self:flex-start;font-size:26px;margin-top:10px"><span class="sel">h1</span> { <span class="k">color</span>: <span class="v">hotpink</span>; }</pre>
+</div>
+<p style="font-size:19px;color:#a5b4fc">Giáo viên: Đoàn Ngọc Sơn · Trường THPT Nguyễn Trãi · Thời lượng: 2 tiết · Bấm ▶ hoặc phím → để bắt đầu</p>
+</section>
+
+<!-- 2 -->
+<section class="s A">
+<div class="chip">MỤC TIÊU</div><h1>Sau bài học, em sẽ…</h1>
+<div class="row">
+<div class="card"><h3>1 · Khái niệm</h3><p>Nêu được CSS là gì và dùng để định dạng những gì.</p></div>
+<div class="card"><h3>2 · Vai trò</h3><p>Giải thích 3 vai trò: tách biệt, dễ sửa – tái sử dụng, thống nhất.</p></div>
+<div class="card"><h3>3 · Quy tắc</h3><p>Mô tả bộ chọn + khai báo thuộc tính; viết được quy tắc đơn giản.</p></div>
+<div class="card"><h3>4 · Vận dụng</h3><p>Phân biệt internal/external CSS; dùng color, font, border…</p></div>
+</div>
+</section>
+
+<!-- 3 -->
+<section class="s A">
+<div class="chip">KHỞI ĐỘNG</div><h1>Cùng một nội dung HTML – hai giao diện?</h1>
+<div class="row">
+<div class="mock"><b>baimau.html</b><div style="font-family:'Times New Roman',serif"><h3 style="font-size:28px">Giới thiệu về em</h3><p style="font-size:20px">Em là học sinh lớp 12. Em thích lập trình web.</p></div></div>
+<div class="mock"><b>baimau_css.html</b><div style="background:#cffafe;font-family:Arial,sans-serif"><h3 style="font-size:28px;color:#be123c;border-bottom:4px dotted #be123c">Giới thiệu về em</h3><p style="font-size:20px;color:#1d4ed8;border:2px solid #1d4ed8;padding:8px;margin-top:10px">Em là học sinh lớp 12. Em thích lập trình web.</p></div></div>
+</div>
+<h2>❓ Làm thế nào để các đoạn văn, tiêu đề, nhãn có <span class="hl">cùng màu chữ</span> mà không phải sửa từng thẻ?</h2>
+</section>
+
+<!-- 4 -->
+<section class="s B">
+<div class="chip">1 · KHÁI NIỆM CSS</div><h1>CSS là gì?</h1>
+<div class="card" style="flex:none;border-top-color:var(--a)"><p style="font-size:27px"><b>CSS</b> (Cascading Style Sheets – bảng định dạng) là <span class="hl">ngôn ngữ dùng để khai báo kiểu trình bày</span> các phần tử HTML trong trang web.</p></div>
+<div class="row">
+<div class="card"><h3>🦴 HTML</h3><p>“Bộ khung” – khai báo <b>nội dung</b>: tiêu đề, đoạn văn, ảnh…</p></div>
+<div class="card"><h3>👕 CSS</h3><p>“Quần áo” – định dạng <b>màu sắc, phông chữ, kích cỡ, đường viền</b>…</p></div>
+<div class="card"><h3>📌 Lưu ý</h3><p>CSS gồm nhiều <b>quy tắc định dạng</b>. SGK sử dụng phiên bản <b>CSS3</b>.</p></div>
+</div>
+</section>
+
+<!-- 5 --><section class="s qz B" data-q="0"></section>
+
+<!-- 6 -->
+<section class="s C">
+<div class="chip">2 · VAI TRÒ CỦA CSS</div><h1>Ba vai trò chính</h1>
+<div class="row">
+<div class="card"><h3 class="big">①</h3><h3>Tách biệt</h3><p>Khai báo <b>nội dung (HTML)</b> riêng, <b>định dạng – trang trí (CSS)</b> riêng.</p></div>
+<div class="card"><h3 class="big">②</h3><h3>Dễ chỉnh sửa, tái sử dụng</h3><p>Sửa <b>một chỗ</b>, thay đổi áp dụng cho mọi phần tử/trang liên quan.</p></div>
+<div class="card"><h3 class="big">③</h3><h3>Tạo sự thống nhất</h3><p>Nhiều trang, cả website <b>cùng một giao diện</b>.</p></div>
+</div>
+<pre style="font-size:20px">default.css:  h1 { color: <span class="v">red</span>; } → h1 { color: <span class="v">green</span>; }   ⇒ trang1.html + trang2.html đổi màu cùng lúc!</pre>
+</section>
+
+<!-- 7 --><section class="s qz C" data-q="1"></section>
+
+<!-- 8 -->
+<section class="s D">
+<div class="chip">3 · QUY TẮC ĐỊNH DẠNG</div><h1>Cấu trúc một quy tắc CSS</h1>
+<pre style="font-size:38px;text-align:center;padding:30px"><span class="sel">p</span> { <span class="k">color</span>: <span class="v">red</span>; <span class="k">font-size</span>: <span class="v">20px</span>; }</pre>
+<div class="row">
+<div class="card"><h3 style="color:#be185d">Bộ chọn</h3><p><code>p</code> – tên phần tử HTML cần định dạng</p></div>
+<div class="card"><h3 style="color:#b45309">Thuộc tính</h3><p><code>color</code>, <code>font-size</code> – yếu tố định dạng</p></div>
+<div class="card"><h3 style="color:#15803d">Giá trị</h3><p><code>red</code>, <code>20px</code> – giá trị gán cho thuộc tính</p></div>
+</div>
+<p>Quy ước: <b>dấu “:”</b> sau thuộc tính · <b>dấu “;”</b> kết thúc khai báo · tất cả đặt trong <b>{ }</b></p>
+</section>
+
+<!-- 9 -->
+<section class="s D">
+<div class="chip">3 · QUY TẮC ĐỊNH DẠNG</div><h1>Khai báo gộp bộ chọn</h1>
+<div class="row">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px">
+<pre><span class="sel">p, h1</span> {
+  <span class="k">color</span>: <span class="v">blue</span>;
+  <span class="k">font-size</span>: <span class="v">20px</span>;
+}</pre>
+<p>Các bộ chọn trong danh sách <b>ngăn cách bằng dấu phẩy</b> → cùng nhận một định dạng.</p></div>
+<div class="mock" style="flex:1"><b>Trình duyệt áp dụng</b><div style="color:blue;font-size:20px"><h1 style="color:blue;font-size:20px">Tiêu đề h1 (xanh, 20px)</h1><p style="font-size:20px">Đoạn văn p (xanh, 20px)</p><h2 style="color:#111;font-size:20px;font-weight:400">Thẻ h2 – không khớp bộ chọn → giữ mặc định</h2></div></div>
+</div>
+<p>👉 Trình duyệt <b>chọn các phần tử khớp bộ chọn</b> rồi áp dụng các quy tắc tương ứng.</p>
+</section>
+
+<!-- 10 --><section class="s qz D" data-q="2"></section>
+
+<!-- 11 -->
+<section class="s E">
+<div class="chip">4 · HAI CÁCH KHAI BÁO CSS</div><h1>Internal CSS và External CSS</h1>
+<table><tr><th>Tiêu chí</th><th>Internal CSS</th><th>External CSS</th></tr>
+<tr><td><b>Vị trí khai báo</b></td><td>Trong cặp thẻ <code>&lt;style&gt;</code> ở phần <code>head</code> của chính văn bản HTML</td><td>Tệp riêng có đuôi <b>.css</b>; HTML tham chiếu trong <code>head</code></td></tr>
+<tr><td><b>Phạm vi áp dụng</b></td><td>Một văn bản HTML</td><td>Nhiều văn bản HTML, toàn bộ website</td></tr>
+<tr><td><b>Cách áp dụng</b></td><td><code>&lt;style&gt; p { color: blue; } &lt;/style&gt;</code></td><td><code>&lt;link rel="stylesheet" href="default.css"&gt;</code></td></tr></table>
+<p>💡 Website có <b>10 trang</b> cần chung giao diện → chọn <span class="hl">External CSS</span> để dùng chung, dễ bảo trì.</p>
+</section>
+
+<!-- 12 -->
+<section class="s E">
+<div class="chip">4 · HAI CÁCH KHAI BÁO CSS</div><h1>Mã nguồn mẫu trong thẻ head</h1>
+<pre style="font-size:23px">&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;<span class="sel">link</span> <span class="k">rel</span>=<span class="v">"stylesheet"</span> <span class="k">href</span>=<span class="v">"default.css"</span>&gt;   <span style="color:#94a3b8">&lt;!-- external CSS --&gt;</span>
+  &lt;<span class="sel">style</span>&gt; p { color: blue; } &lt;/<span class="sel">style</span>&gt;            <span style="color:#94a3b8">&lt;!-- internal CSS --&gt;</span>
+&lt;/head&gt;</pre>
+<div class="row">
+<div class="card"><h3>📁 Lưu ý</h3><p>Tệp .css lưu <b>cùng thư mục</b> với tệp HTML (hoặc ghi đúng đường dẫn tương đối).</p></div>
+<div class="card"><h3>✏️ Tên tệp</h3><p>Tên tệp trong <code>href</code> phải <b>trùng khớp</b> với tên tệp .css đã lưu.</p></div>
+</div>
+</section>
+
+<!-- 13 --><section class="s qz E" data-q="3"></section>
+
+<!-- 14 -->
+<section class="s F">
+<div class="chip">5 · MỘT SỐ THUỘC TÍNH</div><h1>Thuộc tính định dạng cơ bản</h1>
+<table><tr><th>Thuộc tính</th><th>Ý nghĩa</th><th>Ví dụ</th></tr>
+<tr><td><code>color</code></td><td>Màu chữ</td><td><code>p { color: red; }</code></td></tr>
+<tr><td><code>background-color</code></td><td>Màu nền</td><td><code>body { background-color: cyan; }</code></td></tr>
+<tr><td><code>font-family</code></td><td>Phông chữ (tên có dấu cách đặt trong nháy kép)</td><td><code>p { font-family: "Times New Roman"; }</code></td></tr>
+<tr><td><code>font-size</code></td><td>Kích cỡ chữ (pixel hoặc phần trăm)</td><td><code>p { font-size: 20px; }</code></td></tr>
+<tr><td><code>border-style</code></td><td>Kiểu viền: dotted (chấm), solid (liền)…</td><td><code>p { border-style: solid; }</code></td></tr>
+<tr><td><code>border-color</code></td><td>Màu viền – chỉ có tác dụng khi đã có <code>border-style</code></td><td><code>p { border-color: red; }</code></td></tr></table>
+</section>
+
+<!-- 15 -->
+<section class="s F">
+<div class="chip">5 · THỰC NGHIỆM</div><h1>Thử viết CSS trực tiếp</h1>
+<div class="row">
+<div class="ctl" style="align-content:start;background:#fff;padding:18px;border-radius:16px;box-shadow:0 6px 18px #0002;flex:none;width:400px">
+<span>color</span><select id="c1"><option>red</option><option>blue</option><option>green</option><option>purple</option></select>
+<span>background-color</span><select id="c2"><option>cyan</option><option>yellow</option><option>white</option><option>pink</option></select>
+<span>font-family</span><select id="c3"><option>Arial</option><option>"Times New Roman"</option><option>"Courier New"</option></select>
+<span>font-size</span><input type="range" id="c4" min="14" max="36" value="22">
+<span>border-style</span><select id="c5"><option>none</option><option>solid</option><option>dotted</option><option>dashed</option></select>
+<span>border-color</span><select id="c6"><option>red</option><option>blue</option><option>green</option><option>black</option></select></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px">
+<div id="pv" style="border-radius:14px;padding:22px;flex:1"><p id="pp" style="font-size:22px">Em đang học CSS! Hãy thay đổi các thuộc tính bên trái và quan sát.</p></div>
+<pre id="cd" style="font-size:18px"></pre></div>
+</div>
+</section>
+
+<!-- 16 --><section class="s qz F" data-q="4"></section>
+
+<!-- 17 -->
+<section class="s G">
+<div class="chip">LUYỆN TẬP · SGK TR. 73</div><h1>Bài tập 1 – 3</h1>
+<div class="row">
+<div style="flex:1.05;display:flex;flex-direction:column;gap:10px">
+<p><b>Câu 1–2.</b> Internal CSS → chuyển thành <code>styles.css</code></p>
+<pre style="font-size:19px">body { <span class="k">background-color</span>: <span class="v">cyan</span>; }
+p { <span class="k">color</span>: <span class="v">red</span>;
+    <span class="k">font-family</span>: <span class="v">Arial</span>;
+    <span class="k">font-size</span>: <span class="v">15px</span>; }</pre>
+<p style="font-size:19px">HTML mới: <code>&lt;link rel="stylesheet" href="styles.css"&gt;</code></p></div>
+<div style="flex:1"><p style="margin-bottom:8px"><b>Câu 3.</b> Đúng hay sai? <small>(bấm để xem đáp án)</small></p>
+<div class="tf" onclick="this.classList.toggle('x')">a) CSS giúp tách biệt nội dung với định dạng.<i hidden>✅ Đúng</i></div>
+<div class="tf" onclick="this.classList.toggle('x')">b) Internal CSS cũng phải tham chiếu tới tệp CSS.<i hidden>❌ Sai – chỉ external CSS cần tham chiếu tệp.</i></div>
+<div class="tf" onclick="this.classList.toggle('x')">c) External CSS cho nhiều trang dùng chung định dạng.<i hidden>✅ Đúng</i></div>
+<div class="tf" onclick="this.classList.toggle('x')">d) p { color = red; font-size = 20px; } là đúng.<i hidden>❌ Sai – phải dùng dấu hai chấm “:”.</i></div></div>
+</div>
+</section>
+
+<!-- 18 -->
+<section class="s G">
+<div class="chip">VẬN DỤNG</div><h1>Định dạng thống nhất cho website cá nhân</h1>
+<div class="row">
+<div class="card"><h3>🎯 Nhiệm vụ</h3><p>Tạo tệp <b>default.css</b>, liên kết vào <b>≥ 2 trang</b> (trang1.html, trang2.html hoặc Bai7-NV3.html). Đặt màu nền, màu chữ, phông, viền thống nhất.</p></div>
+<div class="card"><h3>⚠️ Lỗi thường gặp</h3><p>• Dùng “=” thay cho “:”<br>• Thiếu dấu “;”<br>• Thiếu ngoặc nhọn { }<br>• Sai tên tệp trong <code>href</code></p></div>
+</div>
+<p>📝 Tự kiểm tra bằng trình duyệt, nộp sản phẩm đúng thư mục theo quy định của lớp.</p>
+</section>
+
+<!-- 19 mind map -->
+<section class="s dk" style="padding:30px 20px 80px">
+<div class="chip" style="margin-left:44px">SƠ ĐỒ TƯ DUY · TỔNG KẾT BÀI HỌC</div>
+<svg viewBox="0 0 1200 560" style="flex:1;width:100%" font-family="'Be Vietnam Pro',sans-serif">
+<g stroke-width="4" fill="none">
+<path d="M590 290 Q480 220 440 140" stroke="#60a5fa"/><path d="M590 290 Q480 360 440 460" stroke="#34d399"/>
+<path d="M590 290 Q720 190 735 110" stroke="#a78bfa"/><path d="M590 290 L735 290" stroke="#fb7185"/><path d="M590 290 Q720 400 735 490" stroke="#22d3ee"/></g>
+<g font-size="22" font-weight="800" text-anchor="middle" fill="#fff">
+<circle cx="590" cy="290" r="72" fill="#fbbf24"/><text x="590" y="300" fill="#131745" font-size="34">CSS</text>
+<rect x="300" y="116" width="140" height="48" rx="24" fill="#3b82f6"/><text x="370" y="148">Khái niệm</text>
+<rect x="300" y="436" width="140" height="48" rx="24" fill="#10b981"/><text x="370" y="468">Vai trò</text>
+<rect x="735" y="86" width="170" height="48" rx="24" fill="#8b5cf6"/><text x="820" y="118">Quy tắc</text>
+<rect x="735" y="266" width="170" height="48" rx="24" fill="#f43f5e"/><text x="820" y="298">Internal / External</text>
+<rect x="735" y="466" width="170" height="48" rx="24" fill="#06b6d4"/><text x="820" y="498">Thuộc tính</text></g>
+<g font-size="16" fill="#e0e7ff" font-weight="600">
+<g fill="#ffffff18" stroke="#60a5fa"><rect x="20" y="96" width="250" height="34" rx="10"/><rect x="20" y="150" width="250" height="34" rx="10"/></g>
+<text x="32" y="119">Cascading Style Sheets</text><text x="32" y="173">Khai báo kiểu trình bày HTML</text>
+<g fill="#ffffff18" stroke="#34d399"><rect x="20" y="406" width="250" height="34" rx="10"/><rect x="20" y="452" width="250" height="34" rx="10"/><rect x="20" y="498" width="250" height="34" rx="10"/></g>
+<text x="32" y="429">Tách nội dung – định dạng</text><text x="32" y="475">Dễ sửa, tái sử dụng</text><text x="32" y="521">Thống nhất nhiều trang</text>
+<g fill="#ffffff18" stroke="#a78bfa"><rect x="925" y="66" width="265" height="34" rx="10"/><rect x="925" y="116" width="265" height="34" rx="10"/></g>
+<text x="937" y="89">Bộ chọn { thuộc tính: giá trị; }</text><text x="937" y="139">Gộp bộ chọn: p, h1 { … }</text>
+<g fill="#ffffff18" stroke="#fb7185"><rect x="925" y="248" width="265" height="34" rx="10"/><rect x="925" y="298" width="265" height="34" rx="10"/></g>
+<text x="937" y="271">Internal: &lt;style&gt; trong head</text><text x="937" y="321">External: tệp .css + &lt;link&gt;</text>
+<g fill="#ffffff18" stroke="#22d3ee"><rect x="925" y="446" width="265" height="34" rx="10"/><rect x="925" y="492" width="265" height="34" rx="10"/></g>
+<text x="937" y="469">color · background-color</text><text x="937" y="515">font-family · font-size · border</text></g>
+</svg>
+</section>
+
+</div>
+<div class="nav"><button id="pv_" aria-label="Trang trước">‹</button><span id="cnt"></span><button id="nx_" aria-label="Trang sau">›</button></div>
+<script>
+const S=[...document.querySelectorAll('.s')],N=S.length;let cur=0;
+const Q=[
+[["CSS là viết tắt của cụm từ nào?",["Cascading Style Sheets","Computer Style Sheets","Creative Style System","Colorful Style Sheets"],0,"CSS = Cascading Style Sheets – bảng định dạng."],
+["CSS dùng để làm gì?",["Viết nội dung trang web","Lưu trữ cơ sở dữ liệu","Khai báo kiểu trình bày các phần tử HTML","Kết nối Internet"],2,"CSS khai báo kiểu trình bày cho phần tử HTML."],
+["Cách ví von nào đúng: HTML và CSS?",["HTML là quần áo, CSS là bộ khung","HTML là bộ khung nội dung, CSS là quần áo","Cả hai đều là nội dung","Cả hai đều là phần cứng"],1,"HTML tạo khung nội dung, CSS trang trí giao diện."],
+["Phiên bản CSS được dùng trong SGK Tin học 12 là?",["CSS1","CSS2","CSS3","CSS10"],2,"SGK sử dụng CSS3."],
+["Yếu tố nào CSS có thể khai báo?",["Địa chỉ IP","Màu sắc, phông chữ, kích cỡ, đường viền","Dung lượng ổ đĩa","Tốc độ CPU"],1,"CSS định dạng màu sắc, phông chữ, kích cỡ, đường viền…"]],
+[["Vai trò “tách biệt” của CSS nghĩa là gì?",["Tách trang web thành nhiều tệp ảnh","Tách khai báo nội dung với định dạng, trang trí","Tách người dùng khỏi trang web","Tách HTML khỏi trình duyệt"],1,"HTML giữ nội dung, CSS lo định dạng."],
+["Website 50 trang dùng chung default.css. Đổi màu h1 cần sửa mấy chỗ?",["1 chỗ","50 chỗ","25 chỗ","2 chỗ"],0,"Chỉ sửa trong default.css, cả 50 trang đổi theo."],
+["Điều nào KHÔNG phải vai trò của CSS?",["Tạo sự thống nhất giao diện","Dễ chỉnh sửa, tái sử dụng","Tách nội dung với định dạng","Tăng tốc độ đường truyền Internet"],3,"CSS không làm tăng tốc đường truyền."],
+["Viết định dạng trực tiếp trong từng thẻ HTML có bất lợi gì?",["Trang không hiển thị","Khó sửa và dễ thiếu thống nhất khi có nhiều trang","Không dùng được màu","Không có bất lợi"],1,"Phải sửa từng nơi, dễ sót, giao diện lệch nhau."],
+["Muốn nhiều trang có cùng giao diện nên làm gì?",["Sao chép định dạng vào từng thẻ","Viết lại CSS cho mỗi trang","Dùng chung một tệp CSS","Dùng ảnh nền"],2,"Dùng chung một tệp CSS (external CSS)."]],
+[["Trong p { color: red; }, “p” gọi là gì?",["Thuộc tính","Giá trị","Dấu phân cách","Bộ chọn"],3,"“p” là bộ chọn phần tử."],
+["Trong khai báo color: red; thì “red” là?",["Bộ chọn","Giá trị","Thuộc tính","Tên tệp"],1,"color là thuộc tính, red là giá trị."],
+["Quy tắc nào viết ĐÚNG cú pháp?",["p { color = red; }","p ( color: red; )","p { color: red; font-size: 20px; }","p { color: red font-size: 20px }"],2,"Dùng “:” sau thuộc tính, “;” kết thúc, trong { }."],
+["Quy tắc p, h1 { color: blue; } áp dụng cho?",["Chỉ phần tử p","Cả phần tử p và h1","Chỉ phần tử h1","p nằm trong h1"],1,"Dấu phẩy gộp bộ chọn: cả p và h1."],
+["Sau tên thuộc tính dùng dấu gì, kết thúc khai báo dùng dấu gì?",["“=” và “.”","“;” và “:”","“:” và “;”","“,” và “;”"],2,"Thuộc tính: giá trị;"]],
+[["Internal CSS được khai báo trong cặp thẻ nào?",["<link>","<style>","<script>","<body>"],1,"Internal CSS đặt trong thẻ <style> ở phần head."],
+["Tệp external CSS có phần mở rộng nào?",[".html",".js",".txt",".css"],3,"Tệp CSS có đuôi .css."],
+["Thẻ nào tham chiếu tới tệp CSS?",["<link rel=\"stylesheet\" href=\"default.css\">","<style src=\"default.css\">","<css href=\"default.css\">","<a href=\"default.css\">"],0,"Dùng <link rel=\"stylesheet\" href=\"…\"> trong head."],
+["Website 10 trang chung giao diện, nên chọn?",["Internal CSS cho từng trang","External CSS","Không dùng CSS","Viết trong thẻ body"],1,"External CSS dùng chung, dễ bảo trì."],
+["Phạm vi áp dụng của internal CSS?",["Toàn bộ website","Mọi trang trong thư mục","Chỉ văn bản HTML chứa nó","Mọi trình duyệt"],2,"Internal CSS chỉ áp dụng cho một văn bản HTML."]],
+[["Thuộc tính nào đổi màu chữ?",["color","font-size","border-style","font-family"],0,"color là màu chữ."],
+["Thuộc tính nào đổi màu nền?",["color","background-color","border-color","font-color"],1,"background-color là màu nền."],
+["Phông chữ có dấu cách như Times New Roman cần viết thế nào?",["Không cần dấu nháy","Đặt trong dấu ngoặc nhọn","Viết liền không dấu cách","Đặt trong dấu nháy kép"],3,"Ví dụ font-family: \"Times New Roman\";"],
+["border-color chỉ có tác dụng khi nào?",["Đã khai báo border-style","Đã khai báo font-size","Đã khai báo color","Luôn luôn có tác dụng"],0,"Cần có border-style (dotted, solid…) trước."],
+["Khai báo cỡ chữ 20 pixel đúng là?",["font-size = 20px","size: 20","font-size: 20px;","font: 20pixel"],2,"font-size: 20px;"]]];
+const esc=t=>t.replace(/</g,'&lt;');
+function quiz(el,items,n){let i=0,sc=0;
+ (function show(){
+  if(i>=items.length){el.innerHTML=`<div class="chip">PHẦN ${n+1} · KẾT QUẢ</div><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px"><div class="score">${sc}/5</div><h2>${sc==5?'Xuất sắc! 🎉':sc>=3?'Khá tốt! 👍':'Cố gắng ôn lại nhé! 💪'}</h2><button class="btn">↻ Làm lại</button></div>`;el.querySelector('.btn').onclick=()=>{i=0;sc=0;show()};return}
+  const [q,o,a,e]=items[i];
+  el.innerHTML=`<div class="chip">CÂU HỎI TƯƠNG TÁC · PHẦN ${n+1}</div><div><div class="qh">Câu ${i+1}/5</div><h1 style="font-size:34px">${esc(q)}</h1><div class="opts">${o.map((t,k)=>`<button data-k="${k}">${'ABCD'[k]}. ${esc(t)}</button>`).join('')}</div><div class="fb"></div></div>`;
+  const bs=el.querySelectorAll('.opts button'),fb=el.querySelector('.fb');
+  bs.forEach(b=>b.onclick=()=>{const k=+b.dataset.k;bs.forEach(x=>x.disabled=true);bs[a].classList.add('ok');
+   if(k==a){sc++;fb.textContent='✅ Chính xác! '+e}else{b.classList.add('no');fb.textContent='❌ Chưa đúng. '+e}
+   const nb=document.createElement('button');nb.className='btn';nb.textContent=i<4?'Câu tiếp →':'Xem kết quả →';nb.style.marginLeft='16px';nb.onclick=()=>{i++;show()};fb.appendChild(nb)})
+ })()}
+S.forEach(s=>{if(s.dataset.q!==undefined)quiz(s,Q[+s.dataset.q],+s.dataset.q)});
+document.querySelectorAll('.tf').forEach(t=>t.addEventListener('click',()=>{const i=t.querySelector('i');i.hidden=!i.hidden}));
+/* playground */
+const ids=['c1','c2','c3','c4','c5','c6'];
+function pg(){const v=ids.map(i=>document.getElementById(i).value);
+ const pv=document.getElementById('pv'),pp=document.getElementById('pp');
+ pv.style.background=v[1];pp.style.cssText=`color:${v[0]};font-family:${v[2]};font-size:${v[3]}px;border-style:${v[4]};border-color:${v[5]};border-width:3px;padding:12px`;
+ document.getElementById('cd').innerHTML=`body { background-color: ${v[1]}; }\np { color: ${v[0]}; font-family: ${esc(v[2])};\n    font-size: ${v[3]}px; border-style: ${v[4]}; border-color: ${v[5]}; }`}
+ids.forEach(i=>document.getElementById(i).oninput=pg);pg();
+/* nav */
+function go(n){cur=Math.max(0,Math.min(N-1,n));S.forEach((s,i)=>s.classList.toggle('on',i==cur));
+ document.getElementById('cnt').textContent=(cur+1)+' / '+N;document.getElementById('bar').style.width=((cur+1)/N*100)+'%';
+ document.getElementById('pv_').disabled=cur==0;document.getElementById('nx_').disabled=cur==N-1;
+ try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}}
+document.getElementById('pv_').onclick=()=>go(cur-1);document.getElementById('nx_').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.target.tagName=='SELECT'||e.target.type=='range')return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1)});
+function fit(){const st=document.getElementById('stage'),h=innerHeight-70;const k=Math.min(innerWidth/1280,h/720);st.style.transform=`translate(-50%,-50%) scale(${k})`;st.style.top=(h/2)+'px'}
+addEventListener('resize',fit);fit();
+addEventListener('hashchange',()=>{const m=/^#s(\d+)$/.exec(location.hash);if(m&&+m[1]-1!==cur)go(+m[1]-1)});
+const m0=/^#s(\d+)$/.exec(location.hash);go(m0?+m0[1]-1:0);
+</script>
+</body>
+</html>
